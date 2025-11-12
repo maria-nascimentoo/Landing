@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliança Suprema</title>
+<link rel="icon" href="logo.png" type="image/png">
+
+<style>
+/* === GERAL === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* === FUNDO ANIMADO === */
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at center, rgba(255,215,0,0.1), transparent 70%);
+}
+
+/* === CABEÇALHO === */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,215,0,0.3);
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: 0.3s;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  color: #FFD700;
+  border-bottom: 2px solid #FFD700;
+}
+
+nav a.active {
+  color: #FFD700;
+  border-bottom: 2px solid #FFD700;
+}
+
+/* === INÍCIO === */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  color: #FFD700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.hero button {
+  background: #FFD700;
+  border: none;
+  padding: 15px 30px;
+  color: #000;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background: #b89b00;
+}
+
+/* === SEÇÕES === */
+section {
+  padding: 100px 60px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  font-size: 2rem;
+  color: #FFD700;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* === ELEMENTOS === */
+.elementos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.elementos .card {
+  width: 200px;
+  height: 200px;
+  border: 2px solid #FFD700;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,215,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.elementos .card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+
+/* === CORRIDAS & PILOTOS === */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+.card-item {
+  width: 250px;
+  aspect-ratio: 1 / 1;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid #FFD700;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-item:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px rgba(255,215,0,0.5);
+}
+.card-item p {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  width: 100%;
+  padding: 10px 0;
+  color: #FFD700;
+  font-weight: 600;
+}
+
+/* === SOBRE === */
+.sobre p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* === FORMULÁRIO === */
+form {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+form input, form select {
+  padding: 12px;
+  border: 1px solid #FFD700;
+  background: #111;
+  color: #fff;
+  border-radius: 8px;
+}
+form button {
+  background: #FFD700;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+form button:hover {
+  background: #b89b00;
+}
+
+/* === RODAPÉ === */
+footer {
+  background: #111;
+  border-top: 1px solid rgba(255,215,0,0.3);
+  padding: 30px 0;
+  text-align: center;
+}
+footer .social {
+  margin-bottom: 10px;
+}
+footer .social a {
+  color: #FFD700;
+  font-size: 1.5rem;
+  margin: 0 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+footer .social a:hover {
+  color: #b89b00;
+}
+footer p {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* === ASSISTENTE VIRTUAL === */
+#chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #FFD700;
+  color: #000;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 9999;
+  font-size: 1.5rem;
+}
+
+#chat-box {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  height: 400px;
+  background: #111;
+  border: 2px solid #FFD700;
+  border-radius: 10px;
+  padding: 10px;
+  z-index: 9999;
+  overflow: auto;
+  color: #fff;
+}
+
+#chat-content {
+  height: calc(100% - 50px);
+  overflow: auto;
+}
+
+#chat-input {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+/* === CONTADOR === */
+#countdown {
+  font-size: 1rem; /* menor tamanho */
+  color: #FFD700;
+  font-weight: bold;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header>
+  <nav>
+    <a href="#inicio" class="active">Início</a>
+    <a href="#elementos">Elementos</a>
+    <a href="#corridas">Corridas</a>
+    <a href="#pilotos">Pilotos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#participar">Participar</a>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <h1>Quando os Elementos Despertam, a Corrida Começa</h1>
+  <button onclick="document.getElementById('participar').scrollIntoView({behavior:'smooth'})">Quero Participar</button>
+  <div id="countdown">Próxima corrida em: 00d 00h 00m 00s</div>
+</section>
+
+<section id="elementos">
+  <h2>Os Elementos</h2>
+  <div class="elementos">
+    <div class="card">🔥 Fogo</div>
+    <div class="card">🌊 Água</div>
+    <div class="card">🌪️ Ar</div>
+    <div class="card">🌱 Terra</div>
+  </div>
+</section>
+
+<section id="corridas">
+  <h2>Corridas Mais Famosas</h2>
+  <div class="cards">
+    <div class="card-item">
+      <img src="corrida Floresta Ecanatada.png" alt="Corrida das Marés">
+      <p>Corrida da Floresta Encantada</p>
+    </div>
+    <div class="card-item">
+      <img src="Gelo eterno.png" alt="Chamas do Deserto">
+      <p>Corrida Gelo Eterno</p>
+    </div>
+    <div class="card-item">
+      <img src="corrida vulção de fogo.png" alt="Ventos Supremos">
+      <p>Corrida Vulcão</p>
+    </div>
+  </div>
+</section>
+
+<section id="pilotos">
+  <h2>Pilotos em Destaque</h2>
+  <div class="cards">
+    <div class="card-item">
+      <img src="corredora 1.png" alt="Ana Campos">
+      <p>Suki Aoki</p>
+    </div>
+    <div class="card-item">
+      <img src="corredor 2.png" alt="Guilerme Santiago">
+      <p>Brian O'Conner</p>
+    </div>
+    <div class="card-item">
+      <img src="corredora 3.png" alt="Piloto 3">
+      <p>Mia Toretto </p>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="sobre">
+  <h2>Sobre a Aliança Suprema</h2>
+  <p>A Aliança Suprema é a união dos melhores corredores dos quatro elementos. Nossa missão é desafiar os limites, unir forças da natureza e conquistar o impossível nas pistas mais intensas do planeta.</p>
+  <div class="social-proof">
+    <p>✅ +100 pilotos inscritos</p>
+    <p>✅ +50 corridas realizadas</p>
+  </div>
+</section>
+
+<section id="participar">
+  <h2>Inscreva-se</h2>
+  <form>
+    <input type="text" placeholder="Nome completo" required>
+    <input type="email" placeholder="E-mail" required>
+    <select required>
+      <option value="">Selecione seu elemento</option>
+      <option>Fogo</option>
+      <option>Água</option>
+      <option>Ar</option>
+      <option>Terra</option>
+    </select>
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+<footer>
+  <div class="social">
+    <a href="instagram.html" target="_blank">
+      <img src="instagram.png" alt="Instagram" style="width:24px; vertical-align:middle;">
+    </a>
+    <a href="youtube.html" target="_blank">
+      <img src="youtube.png" alt="YouTube" style="width:24px; vertical-align:middle; margin-left:10px;">
+    </a>
+  </div>
+  <p>© 2025 Aliança Suprema. Todos os direitos reservados.</p>
+</footer>
+
+<!-- === ASSISTENTE VIRTUAL === -->
+<div id="chat-button">💬</div>
+<div id="chat-box">
+  <div id="chat-content"></div>
+  <input type="text" id="chat-input" placeholder="Digite sua pergunta...">
+</div>
+
+<script>
+// === MENU ATIVO ===
+const links = document.querySelectorAll('nav a');
+links.forEach(link => {
+  link.addEventListener('click', () => {
+    links.forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+// === PARTÍCULAS SIMPLES ===
+const particles = document.getElementById('particles');
+for (let i = 0; i < 60; i++) {
+  const dot = document.createElement('div');
+  dot.style.position = 'absolute';
+  dot.style.width = '3px';
+  dot.style.height = '3px';
+  dot.style.background = 'rgba(255,215,0,0.4)';
+  dot.style.borderRadius = '50%';
+  dot.style.top = Math.random() * 100 + '%';
+  dot.style.left = Math.random() * 100 + '%';
+  particles.appendChild(dot);
+}
+
+// === ASSISTENTE VIRTUAL FUNCIONAL ===
+const chatButton = document.getElementById('chat-button');
+const chatBox = document.getElementById('chat-box');
+const chatContent = document.getElementById('chat-content');
+const chatInput = document.getElementById('chat-input');
+
+chatButton.addEventListener('click', ()=> chatBox.style.display = chatBox.style.display === 'none' ? 'block' : 'none');
+
+chatInput.addEventListener('keypress', (e) => {
+  if(e.key === 'Enter'){
+    const userMsg = chatInput.value;
+    chatContent.innerHTML += `<p>Você: ${userMsg}</p>`;
+    
+    let response = 'Desculpe, não entendi.';
+    if(userMsg.toLowerCase().includes('corrida')) response = 'As próximas corridas são: Floresta Encantada, Gelo Eterno e Vulcão.';
+    if(userMsg.toLowerCase().includes('inscrever')) response = 'Para se inscrever, vá até a seção "Participar" e preencha o formulário.';
+    if(userMsg.toLowerCase().includes('piloto')) response = 'Os pilotos em destaque são Suki Aoki, Brian O\'Conner e Mia Toretto.';
+    if(userMsg.toLowerCase().includes('empresa')) response = 'A Aliança Suprema é uma empresa responsável por criar corridas de carros emocionantes e seguras.';
+
+    chatContent.innerHTML += `<p>Aliança Suprema: ${response}</p>`;
+    chatInput.value = '';
+    chatContent.scrollTop = chatContent.scrollHeight;
+  }
+});
+
+// === SEÇÕES ANIMADAS ===
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100){
+      section.classList.add('visible');
+    }
+  });
+});
+
+// === CONTADOR REGRESSIVO ===
+const countdown = document.getElementById('countdown');
+const targetDate = new Date();
+targetDate.setDate(targetDate.getDate() + 5);
+
+function updateCountdown(){
+  const now = new Date();
+  const diff = targetDate - now;
+  if(diff < 0){
+    countdown.innerHTML = 'A corrida começou!';
+    return;
+  }
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+  const seconds = Math.floor((diff % (1000*60)) / 1000);
+  countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>

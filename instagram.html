@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="instagram.png" type="image/png">
+
+  <title>Instagram</title>
+  <style>
+    /* Reset básico */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+
+    /* Cores Instagram dark */
+    :root{
+      --bg:#121212; /* fundo acinzentado igual ao Instagram */
+      --card:#181818;
+      --muted:#8e8e8e;
+      --accent:#0095f6;
+      --white:#e6e6e6;
+    }
+
+    body{background:var(--bg);color:var(--white);}
+
+    /* Layout centralizado como versão web */
+    .container{max-width:935px;margin:28px auto;padding:0 16px}
+
+    /* Topbar mínimo (como quando abre direto no perfil) */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo-text{font-weight:700;font-size:20px;letter-spacing:1px}
+    .top-icons{display:flex;gap:12px;align-items:center}
+    .icon-btn{background:transparent;border:0;color:var(--white);font-size:20px;cursor:pointer}
+
+    /* Perfil */
+    .profile{display:flex;gap:32px;align-items:flex-start;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+    .avatar{width:150px;height:150px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .profile-meta{flex:1}
+    .meta-top{display:flex;align-items:center;gap:12px}
+    .username{font-size:28px;font-weight:600}
+    .edit-row{margin-left:8px}
+    .btn-edit{background:transparent;border:1px solid rgba(255,255,255,0.12);padding:6px 12px;border-radius:6px;color:var(--white);cursor:pointer;font-weight:600}
+    .profile-stats{display:flex;gap:24px;margin:16px 0;font-size:15px}
+    .profile-stats strong{color:var(--white)}
+    .bio{font-size:14px;color:var(--white);line-height:1.35}
+
+    /* Abas (Publicações / Reels / Marcados) */
+    .tabs{display:flex;align-items:center;gap:24px;justify-content:center;border-top:1px solid rgba(255,255,255,0.04);margin-top:18px}
+    .tab{display:flex;align-items:center;gap:8px;padding:14px 6px;cursor:pointer;color:var(--muted);font-weight:600}
+    .tab svg{width:18px;height:18px;fill:currentColor}
+    .tab.active{color:var(--white);border-top:1px solid var(--white)}
+
+    /* Grid de posts (3 colunas) */
+    .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+    .posts .post{width:100%;aspect-ratio:1/1;overflow:hidden;background:#222;display:flex;align-items:center;justify-content:center}
+    .posts .post img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Responsividade */
+    @media(max-width:800px){
+      .profile{flex-direction:column;align-items:flex-start}
+      .avatar{width:120px;height:120px}
+      .profile-stats{gap:16px}
+      .tabs{gap:16px}
+      .posts{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Pequenos detalhes visuais */
+    .muted{color:var(--muted)}
+    a{color:inherit}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <!-- SVG simplificado do logo Instagram-style (texto) -->
+        <div class="logo-text">alianca_suprema</div>
+      </div>
+      <div class="top-icons">
+        <button class="icon-btn" title="Novo"><!-- SVG + -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" title="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="profile">
+      <div class="avatar"><img id="profilePic" src="Gemini_Generated_Image_8jga2q8jga2q8jga.png" alt="perfil"></div>
+
+      <div class="profile-meta">
+        <div class="meta-top">
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="username">alianca_suprema</div>
+
+            </div>
+            <div style="margin-top:8px;color:var(--muted)">Empresa responsável por criar corridas de carros 🏎️🔥</div>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div><strong id="countPosts">56</strong> publicações</div>
+          <div><strong id="countFollowers">12,4 mil</strong> seguidores</div>
+          <div><strong id="countFollowing">980</strong> seguindo</div>
+        </div>
+
+        <div class="bio">
+          Empresa responsável por criar corridas de carros 🏎️🔥<br>
+          Contato: <span class="muted">contato@aliancasuprema.com</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abas -->
+    <nav class="tabs" role="tablist" aria-label="Abas do perfil">
+      <div class="tab active" data-tab="posts" role="tab" aria-selected="true">
+        <!-- grid icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+        <span>Publicações</span>
+      </div>
+
+      <div class="tab" data-tab="reels" role="tab" aria-selected="false">
+        <!-- reels icon (play) -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M10 8v8l6-4-6-4z" fill="#000"/></svg>
+        <span>Reels</span>
+      </div>
+
+      <div class="tab" data-tab="tagged" role="tab" aria-selected="false">
+        <!-- tag icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.59 13.41L12 4.82a2 2 0 0 0-2.83 0L2.41 12.59a2 2 0 0 0 0 2.83l8.59 8.59a2 2 0 0 0 2.83 0l7.34-7.34a2 2 0 0 0 0-2.83zM7.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+        <span>Marcados</span>
+      </div>
+    </nav>
+
+    <!-- Conteúdo das abas -->
+    <section id="tabContent">
+      <!-- Publicações -->
+      <div class="posts" data-content="posts">
+        <div class="post"><img src="post o1.png" alt="post"></div>
+        <div class="post"><img src="post 2.png" alt="post"></div>
+        <div class="post"><img src="post 3.png" alt="post"></div>
+        <div class="post"><img src="post 4.png" alt="post"></div>
+        <div class="post"><img src="post 5.png" alt="post"></div>
+        <div class="post"><img src="post 6.png" alt="post"></div>
+        <div class="post"><img src="post 7.png" alt="post"></div>
+        <div class="post"><img src="post 8.png" alt="post"></div>
+        <div class="post"><img src="post 9.png" alt="post"></div>
+      </div>
+
+      <!-- Reels (placeholder grid showing 'Reels') -->
+      <div class="posts" data-content="reels" style="display:none">
+        <div class="post"><img src="reels 9.png" alt="reel"></div>
+        <div class="post"><img src="reels 3.png" alt="reel"></div>
+        <div class="post"><img src="reels 7.png" alt="reel"></div>
+        <div class="post"><img src="reels 5.png" alt="reel"></div>
+        <div class="post"><img src="reels 1.png" alt="reel"></div>
+        <div class="post"><img src="reels 2.png" alt="reel"></div>
+      </div>
+
+      <!-- Marcados (vazio por padrão) -->
+      <div class="posts" data-content="tagged" style="display:none">
+        <div style="padding:40px;text-align:center;color:var(--muted);width:100%">Nenhuma foto marcada</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Tabs: troca visual e mostra o conteúdo correspondente
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('[data-content]');
+
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      // desativa todos
+      tabs.forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
+      contents.forEach(c=>c.style.display = 'none');
+
+      // ativa o clicado
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      const name = tab.dataset.tab;
+      const show = document.querySelector('[data-content="'+name+'"]');
+      if(show) show.style.display = 'grid';
+    }));
+
+    // Pequena melhoria: ao clicar em uma imagem abre em modal (visual simples)
+    document.addEventListener('click', e=>{
+      if(e.target.closest('.post')){
+        const img = e.target.closest('.post').querySelector('img');
+        if(!img) return;
+        openImageModal(img.src);
+      }
+    });
+
+    function openImageModal(src){
+      const modal = document.createElement('div');
+      modal.style.position='fixed';modal.style.left=0;modal.style.top=0;modal.style.width='100%';modal.style.height='100%';
+      modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';modal.style.background='rgba(0,0,0,0.85)';modal.style.zIndex=9999;
+      const img = document.createElement('img');img.src=src;img.style.maxWidth='90%';img.style.maxHeight='90%';img.style.boxShadow='0 8px 30px rgba(0,0,0,0.6)';
+      modal.appendChild(img);
+      modal.addEventListener('click', ()=> modal.remove());
+      document.body.appendChild(modal);
+    }
+
+    // Dica: para testar localmente, coloque imagens com nomes usados (perfil.jpg, post1.jpg ...)
+  </script>
+</body>
+</html>
